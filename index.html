@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Komang Putra Adi Iswara — Portofolio</title>
+<meta name="description" content="Portofolio I Komang Putra Adi Iswara — Mahasiswa Informatika & Web Developer (Laravel)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17140F;
+    --paper:#FAF8F3;
+    --paper-dim:#F1EDE3;
+    --gold:#E3A73B;
+    --gold-deep:#B9791C;
+    --terrace:#2F6B4F;
+    --muted:#6B655C;
+    --line:#E3DCC9;
+    --card:#FFFFFF;
+    --radius:14px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif; margin:0; letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,248,243,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:'Sora',sans-serif; font-weight:800; font-size:1.05rem;}
+  .brand span{color:var(--gold-deep);}
+  .navlinks{display:flex; gap:28px; font-size:0.9rem; font-weight:500;}
+  .navlinks a{text-decoration:none; color:var(--muted); position:relative; padding:4px 0;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--gold-deep); outline-offset:3px; border-radius:4px;}
+  .navtoggle{display:none; background:none; border:none; cursor:pointer; font-size:1.4rem;}
+
+  /* HERO */
+  .hero{padding:88px 0 64px; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;}
+  .hero-photo{
+    width:76px; height:76px; border-radius:50%;
+    object-fit:cover; border:3px solid var(--card);
+    box-shadow:0 0 0 3px var(--gold), 0 10px 24px rgba(23,20,15,0.18);
+    margin-bottom:22px; display:block;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--terrace);
+    background:rgba(47,107,79,0.08); border:1px solid rgba(47,107,79,0.25);
+    padding:5px 12px; border-radius:100px; margin-bottom:20px;
+  }
+  .eyebrow::before{content:"●"; font-size:0.6rem; animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .hero h1{font-size:clamp(2.1rem, 4.5vw, 3.1rem); font-weight:800; line-height:1.08;}
+  .hero h1 .accent{color:var(--gold-deep);}
+  .hero-sub{margin-top:18px; font-size:1.08rem; color:var(--muted); max-width:52ch;}
+  .hero-loc{margin-top:16px; font-size:0.9rem; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap;}
+  .hero-loc span{display:inline-flex; align-items:center; gap:6px;}
+  .cta-row{margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:10px; font-weight:600; font-size:0.92rem;
+    text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{box-shadow:0 8px 20px rgba(23,20,15,0.25);}
+  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* terminal card */
+  .term{
+    background:var(--ink); color:#F1EDE3; border-radius:var(--radius);
+    box-shadow:0 20px 50px rgba(23,20,15,0.22);
+    overflow:hidden; font-family:'JetBrains Mono',monospace; font-size:0.82rem;
+  }
+  .term-bar{display:flex; gap:7px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.08);}
+  .term-bar i{width:10px;height:10px;border-radius:50%; display:inline-block;}
+  .term-bar i:nth-child(1){background:#E9635B;}
+  .term-bar i:nth-child(2){background:#E3A73B;}
+  .term-bar i:nth-child(3){background:#5AA97E;}
+  .term-body{padding:20px 20px 24px; line-height:1.85;}
+  .term-body .k{color:#E3A73B;}
+  .term-body .s{color:#8FCBA6;}
+  .term-body .c{color:#8A8478;}
+  .term-body .prompt{color:#8FCBA6;}
+  .caret{display:inline-block; width:7px; height:1em; background:#E3A73B; vertical-align:text-bottom; animation:blink 1s steps(2) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  section{padding:72px 0;}
+  section.alt{background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:40px;}
+  .kicker{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--gold-deep); text-transform:uppercase; letter-spacing:0.08em;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.1rem); margin-top:8px;}
+  .section-head p{color:var(--muted); margin-top:10px; max-width:60ch;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:start;}
+  .avatar {
+  width: 170px;         
+  height: 220px;        
+  border-radius: 16px;  
+  background: linear-gradient(155deg,var(--gold),var(--terrace));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-family: 'Sora',sans-serif; font-weight: 800; font-size: 2rem;
+  flex-shrink: 0; overflow: hidden; padding: 5px;
+}
+
+.avatar img {
+  width: 100%; 
+  height: 100%;
+  object-fit: cover;    
+  border-radius: 12px; display: block;
+}
+  .about-text p{color:var(--ink); font-size:1.02rem;}
+  .about-text p+p{margin-top:14px;}
+  .about-tags{margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+    border:1px solid var(--line); background:var(--card); padding:6px 12px; border-radius:8px; color:var(--muted);
+  }
+
+  /* timeline */
+  .timeline{position:relative; padding-left:28px; border-left:2px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-35px; top:4px;
+    width:12px; height:12px; border-radius:50%; background:var(--gold); border:3px solid var(--paper);
+    box-shadow:0 0 0 2px var(--gold);
+  }
+  .tl-item .tl-date{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--gold-deep); font-weight:500;}
+  .tl-item h3{font-size:1.15rem; margin-top:4px;}
+  .tl-item .tl-org{color:var(--muted); font-size:0.92rem; margin-top:2px;}
+  .tl-item ul{margin:12px 0 0; padding-left:18px; color:var(--ink); font-size:0.95rem;}
+  .tl-item li+li{margin-top:5px;}
+
+  /* projects */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .proj-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; transition:transform .18s ease, box-shadow .18s ease; overflow:hidden;
+  }
+  .proj-card:hover{transform:translateY(-4px); box-shadow:0 16px 36px rgba(23,20,15,0.1);}
+  .proj-thumb{
+    width:calc(100% + 52px); margin:-26px -26px 20px; height:190px;
+    overflow:hidden; border-radius:14px 14px 0 0;
+  }
+  .proj-thumb img{width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .35s ease;}
+  .proj-card:hover .proj-thumb img{transform:scale(1.05);}
+  .proj-card h3{font-size:1.15rem;}
+  .proj-period{font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted); margin-top:4px; display:block;}
+  .proj-card p.desc{margin-top:12px; color:var(--muted); font-size:0.93rem;}
+  .proj-feat{margin:14px 0 0; padding-left:18px; font-size:0.9rem;}
+  .proj-feat li+li{margin-top:5px;}
+  .stack-row{margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;}
+  .stack-row .tag{font-size:0.72rem; padding:4px 10px;}
+
+  /* skills */
+  .skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .skill-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px;}
+  .skill-card h3{font-size:1rem; display:flex; align-items:center; gap:8px;}
+  .skill-card .chips{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{background:var(--paper-dim); border:1px solid var(--line); font-size:0.82rem; padding:6px 12px; border-radius:100px;}
+
+  /* certificates */
+  .cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .cert-card{
+    background:var(--ink); color:var(--paper); border-radius:var(--radius); padding:24px;
+    position:relative; overflow:hidden;
+  }
+  .cert-card::before{
+    content:"🏅"; position:absolute; right:-8px; top:-10px; font-size:4.5rem; opacity:0.08;
+  }
+  .cert-card .cert-label{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.06em;}
+  .cert-card h3{font-size:1.02rem; margin-top:10px; line-height:1.35;}
+  .cert-card p{font-size:0.85rem; color:#B9B2A2; margin-top:8px;}
+
+  /* contact / footer */
+  .contact{
+    background:var(--ink); color:var(--paper); border-radius:22px; padding:52px;
+    display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+    margin:0 24px;
+  }
+  .contact h2{color:#fff; font-size:clamp(1.6rem,3vw,2.2rem);}
+  .contact p{color:#B9B2A2; margin-top:10px; max-width:44ch;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:0.92rem;}
+  .contact-links a{text-decoration:none; color:#fff; display:flex; align-items:center; gap:10px;}
+  .contact-links a:hover{color:var(--gold);}
+  footer{padding:28px 0; text-align:center; color:var(--muted); font-size:0.82rem;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .skill-grid{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:1fr;}
+    .navlinks{position:fixed; top:64px; left:0; right:0; background:var(--paper); flex-direction:column; padding:20px 24px; border-bottom:1px solid var(--line); display:none; gap:16px;}
+    .navlinks.open{display:flex;}
+    .navtoggle{display:block;}
+    .contact{flex-direction:column; align-items:flex-start; margin:0 12px; padding:36px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Adi<span>.</span>Iswra</div>
+    <button class="navtoggle" id="navToggle" aria-label="Buka menu">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#tentang">Tentang</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#skill">Skill</a>
+      <a href="#sertifikat">Sertifikat</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Terbuka untuk kesempatan magang</div>
+      <h1>I Komang Putra<br>Adi <span class="accent">Iswara</span></h1>
+      <p class="hero-sub">Mahasiswa S1 Informatika semester 5 di INSTIKI dengan fokus pengembangan web menggunakan Laravel. Terbiasa membangun tampilan antarmuka dan alur CRUD dari nol, serta terlatih bekerja dalam tim melalui organisasi kampus.</p>
+      <div class="hero-loc">
+        <span>📍 Badung, Bali</span>
+        <span>🎓 S1 Informatika — Semester 5</span>
+        <span>📈 IPK 3.88</span>
+      </div>
+      <div class="cta-row">
+        <a href="#proyek" class="btn btn-primary">Lihat Proyek →</a>
+        <a href="#kontak" class="btn btn-ghost">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body">
+        <div><span class="prompt">$</span> whoami --profile</div>
+        <div style="margin-top:10px;">
+          <span class="c">{</span><br>
+          &nbsp;&nbsp;<span class="k">"nama"</span>: <span class="s">"I Komang Putra Adi Iswara"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"role"</span>: <span class="s">"Web Developer (Laravel)"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"kampus"</span>: <span class="s">"INSTIKI, Bali"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"minat"</span>: [<span class="s">"MVC"</span>, <span class="s">"CRUD"</span>, <span class="s">"UI dasar"</span>],<br>
+          &nbsp;&nbsp;<span class="k">"soft_skill"</span>: [<span class="s">"cepat belajar"</span>, <span class="s">"kerja tim"</span>]<br>
+          <span class="c">}</span>
+        </div>
+        <div style="margin-top:12px;"><span class="prompt">$</span> status<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Tentang</div>
+      <h2>Sedikit tentang saya</h2>
+    </div>
+    <div class="about-grid">
+      <div class="avatar"><img src="profile.jpg" alt="Foto I Komang Putra Adi Iswara"></div>
+      <div class="about-text">
+        <p>Saya mahasiswa semester 5 Informatika yang aktif di bidang pemrograman web, dengan minat besar pada framework Laravel dan pemahaman konsep MVC serta operasi CRUD. Saya juga memiliki pengalaman mengikuti pelatihan Google Vibe Coding untuk memperdalam teknik pengembangan web berbantuan kecerdasan buatan.</p>
+        <p>Selama kuliah, saya aktif berorganisasi sebagai anggota Divisi Pemberdayaan Masyarakat dan Lingkungan di BEM INSTIKI, pernah menjadi koordinator humas pada event UKM Akuntansi INSTIKI, serta mengikuti program inkubator bisnis kampus. Sebelumnya, saya juga sempat menimba pengalaman kerja di bidang perhotelan — bekal yang membentuk kebiasaan saya untuk teliti, disiplin, dan berorientasi pada pelayanan.</p>
+        <div class="about-tags">
+          <span class="tag">Laravel</span>
+          <span class="tag">HTML / CSS / JS</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">phpMyAdmin</span>
+          <span class="tag">Kerja Tim</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pendidikan" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Pendidikan</div>
+      <h2>Perjalanan pendidikan &amp; organisasi</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2024 — Sekarang</div>
+        <h3>Institut Bisnis dan Teknologi Indonesia (INSTIKI)</h3>
+        <div class="tl-org">S1 Informatika · Semester 5 · IPK Sementara 3.88</div>
+        <ul>
+          <li>Mata kuliah relevan: Desain Web, Pemrograman Web Framework, Algoritma dan Logika Informatika</li>
+          <li>Anggota Divisi Pemberdayaan Masyarakat dan Lingkungan, BEM INSTIKI (2024–2025)</li>
+          <li>Koordinator Humas pada event Seminar UKM Akuntansi INSTIKI</li>
+          <li>Juara 3 Kompetisi Ide Bisnis INBIS INSTIKI dengan ide "Smart Meter Water Ground"</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2020 — 2023</div>
+        <h3>SMKN 5 Denpasar</h3>
+        <div class="tl-org">Jurusan Akomodasi Perhotelan</div>
+        <ul>
+          <li>Training di Hotel Bali Spirit sebagai Housekeeping — 4 bulan</li>
+          <li>Training di Adiwana Arya Villa sebagai Front Office — 6 bulan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Proyek</div>
+      <h2>Tugas &amp; proyek kuliah</h2>
+      <p>Dua proyek pemrograman web yang saya kerjakan sebagai bagian dari mata kuliah, menunjukkan alur kerja dari desain antarmuka hingga logika CRUD.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-thumb"><img src="project-villa.jpg" alt="Tampilan website PT. Iswara Villa"></div>
+        <h3>Desain Tampilan Web — PT. Iswara Villa</h3>
+        <span class="proj-period">Mata Kuliah Desain Web · Jun–Jul 2025</span>
+        <p class="desc">Merancang dan membangun tampilan antarmuka website bertema properti/vila yang interaktif, lengkap dengan bagian "Most Viewed" untuk menampilkan properti unggulan beserta lokasi dan harga.</p>
+        <ul class="proj-feat">
+          <li>Dibangun dengan HTML, CSS, dan JavaScript murni</li>
+          <li>Ikon eksternal untuk mempercantik tampilan visual</li>
+          <li>Desain antarmuka website yang responsif dan interaktif</li>
+        </ul>
+        <div class="stack-row">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb"><img src="project-buku.jpg" alt="Tampilan halaman Daftar Buku CRUD Laravel"></div>
+        <h3>CRUD Data Buku (Laravel)</h3>
+        <span class="proj-period">Mata Kuliah Web Framework · Jan–Feb 2026</span>
+        <p class="desc">Aplikasi web sederhana untuk manajemen data buku, dengan halaman detail informasi buku yang menampilkan judul, pengarang, tahun terbit, hingga waktu data ditambahkan ke sistem.</p>
+        <ul class="proj-feat">
+          <li>Operasi Create, Read, Update, Delete penuh dengan Laravel</li>
+          <li>Antarmuka pengguna dibangun dengan Bootstrap</li>
+          <li>Penyimpanan data dikelola melalui phpMyAdmin</li>
+        </ul>
+        <div class="stack-row">
+          <span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Bootstrap</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Skill</div>
+      <h2>Kemampuan yang saya miliki</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>💻 Hard Skill</h3>
+        <div class="chips">
+          <span class="chip">Laravel</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">Bootstrap</span>
+          <span class="chip">phpMyAdmin</span>
+          <span class="chip">Microsoft Word</span>
+          <span class="chip">Microsoft Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🤝 Soft Skill</h3>
+        <div class="chips">
+          <span class="chip">Kerja sama tim</span>
+          <span class="chip">Komunikasi & Koordinasi</span>
+          <span class="chip">Cepat belajar</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🌐 Bahasa</h3>
+        <div class="chips">
+          <span class="chip">Bahasa Indonesia</span>
+          <span class="chip">English (Dasar)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sertifikat">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Sertifikat</div>
+      <h2>Pencapaian &amp; sertifikasi</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-label">Kompetisi</div>
+        <h3>Juara 3 — Kompetisi IDEASI 2026, Kategori Bisnis Digital</h3>
+        <p>Tim "Smartmeter Waterground" · INBIS INSTIKI</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-label">Sertifikat Individu</div>
+        <h3>Sertifikat Kompetisi IDEASI 2026 a.n. I Komang Putra Adi Iswara</h3>
+        <p>Diberikan oleh INBIS INSTIKI</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-label">Pelatihan</div>
+        <h3>Certificate of Completion — #JuaraVibeCoding Participant</h3>
+        <p>Google Developer Groups · Mei 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="contact wrap" style="max-width:1032px;">
+    <div>
+      <h2>Mari terhubung</h2>
+      <p>Terbuka untuk kesempatan magang di bidang web development. Jangan ragu untuk menghubungi saya melalui email atau WhatsApp di bawah ini.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:iswarakomang0@gmail.com">✉️ iswarakomang0@gmail.com</a>
+      <a href="https://wa.me/6285940831090" target="_blank">📱 +62 859-4083-1090</a>
+      <a href="#">📍 Badung, Bali, Indonesia</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 I Komang Putra Adi Iswara.</div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.navlinks a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
